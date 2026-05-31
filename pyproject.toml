@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netdiag-cli"
+version = "1.0.0"
+description = "A powerful network diagnostic command-line tool"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "NetDiag Team", email = "netdiag@example.com"}
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: Utilities",
+]
+keywords = ["network", "diagnostic", "ping", "dns", "port", "scanner", "http", "speed", "test", "cli", "tool"]
+
+[project.optional-dependencies]
+dns = ["dnspython>=2.0.0"]
+dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0", "black>=23.0.0", "flake8>=6.0.0", "mypy>=1.0.0"]
+
+[project.scripts]
+netdiag = "netdiag.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/username/netdiag-cli"
+Documentation = "https://github.com/username/netdiag-cli#readme"
+Repository = "https://github.com/username/netdiag-cli"
+Issues = "https://github.com/username/netdiag-cli/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["netdiag*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"

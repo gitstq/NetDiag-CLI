@@ -1,0 +1,14 @@
+# NetDiag-CLI Requirements
+
+# Core dependencies (standard library only - zero external dependencies required)
+# All core functionality uses Python standard library
+
+# Optional dependencies for enhanced features
+dnspython>=2.0.0  # Enhanced DNS lookups (MX, NS, TXT records)
+
+# Development dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0
